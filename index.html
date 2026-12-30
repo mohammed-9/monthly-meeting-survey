@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير استبيان الاجتماع الشهري - مديرية التنمية الإدارية في ريف دمشق</title>
+
+    <!-- الخطوط العربية الرسمية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- مكتبة Chart.js للرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- إعداد لوحة الألوان المعتمدة حصراً من الهوية البصرية السورية الجديدة -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            light: '#428177',
+                            deep: '#054239',
+                            darkest: '#002623'
+                        },
+                        wheat: {
+                            cream: '#edebe0',
+                            primary: '#b9a779',
+                            dark: '#988561'
+                        },
+                        umber: {
+                            primary: '#6b1f2a',
+                            dark: '#4a151e',
+                            darkest: '#260f14'
+                        },
+                        charcoal: {
+                            medium: '#3d3a3b',
+                            darkest: '#161616'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif'],
+                        display: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --forest-light: #428177;
+            --forest-deep: #054239;
+            --forest-darkest: #002623;
+            --wheat-cream: #edebe0;
+            --wheat-primary: #b9a779;
+            --wheat-dark: #988561;
+            --umber-primary: #6b1f2a;
+            --umber-dark: #4a151e;
+            --umber-darkest: #260f14;
+            --charcoal-medium: #3d3a3b;
+            --charcoal-darkest: #161616;
+            --pure-white: #ffffff;
+        }
+
+        body {
+            background-color: var(--wheat-cream);
+            color: var(--charcoal-darkest);
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        html.dark body {
+            background-color: var(--charcoal-darkest);
+            color: var(--wheat-cream);
+        }
+
+        .syid-header-bg {
+            background-color: var(--forest-deep);
+            background-image:
+                radial-gradient(rgba(185, 167, 121, 0.14) 1px, transparent 1px),
+                linear-gradient(135deg, #002623 0%, #054239 100%);
+            background-size: 28px 28px, 100% 100%;
+        }
+
+        .syid-card {
+            background-color: var(--pure-white);
+            border: 1px solid rgba(61, 58, 59, 0.14);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        html.dark .syid-card {
+            background-color: var(--forest-darkest);
+            border-color: rgba(185, 167, 121, 0.24);
+        }
+
+        /* شريط التمرير بألوان الهوية المعتمدة */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: var(--wheat-cream); }
+        html.dark ::-webkit-scrollbar-track { background: var(--charcoal-darkest); }
+        ::-webkit-scrollbar-thumb { background: var(--wheat-dark); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--forest-deep); }
+
+        .fade-in { animation: fadeIn 0.28s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; color: #161616 !important; }
+            .syid-card { border: 1px solid #3d3a3b !important; box-shadow: none !important; break-inside: avoid; }
+            .print-slide { page-break-after: always; display: flex !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي الرسمي -->
+    <div class="bg-forest-darkest text-wheat-primary text-xs py-2 px-4 border-b border-wheat-primary/30 no-print">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-wheat-primary"></span>
+                <span class="font-medium">الجمهورية العربية السورية • وزارة التنمية الإدارية • مديرية التنمية الإدارية في ريف دمشق</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-wheat-cream/90 hidden sm:inline">فترة جمع البيانات: 6 - 13 كانون الأول 2026</span>
+
+                <!-- زر تبديل الوضع الليلي -->
+                <button onclick="toggleDarkMode()" class="text-wheat-primary hover:text-white flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-forest-deep/80 border border-wheat-primary/30 transition">
+                    <i data-lucide="moon" id="dark-mode-icon" class="w-3.5 h-3.5"></i>
+                    <span id="dark-mode-label">الوضع الليلي</span>
+                </button>
+
+                <!-- زر الطباعة / PDF -->
+                <button onclick="window.print()" class="text-wheat-cream hover:text-white flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-forest-deep/80 border border-wheat-primary/30 transition">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 text-wheat-primary"></i>
+                    <span>طباعة / PDF</span>
+                </button>
+
+                <!-- قائمة تصدير البيانات CSV / JSON -->
+                <div class="relative">
+                    <button onclick="toggleExportMenu()" class="text-forest-darkest bg-wheat-primary hover:bg-wheat-dark hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold transition">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>تصدير البيانات</span>
+                    </button>
+                    <div id="export-menu" class="hidden absolute left-0 mt-1.5 w-40 rounded-xl bg-white dark:bg-forest-darkest border border-wheat-primary/50 shadow-xl py-1 z-50 text-xs font-bold">
+                        <button onclick="exportData('csv')" class="w-full text-right px-3 py-2 text-charcoal-darkest dark:text-wheat-cream hover:bg-wheat-cream dark:hover:bg-forest-deep flex items-center gap-2">
+                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-forest-light"></i>
+                            <span>تصدير CSV</span>
+                        </button>
+                        <button onclick="exportData('json')" class="w-full text-right px-3 py-2 text-charcoal-darkest dark:text-wheat-cream hover:bg-wheat-cream dark:hover:bg-forest-deep flex items-center gap-2">
+                            <i data-lucide="braces" class="w-3.5 h-3.5 text-wheat-dark"></i>
+                            <span>تصدير JSON</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الترويسة الرئيسية الرسمية مع شعار العقاب الذهبي السوري -->
+    <header class="syid-header-bg text-white shadow-lg border-b-2 border-wheat-primary sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- الشعار الرسمي -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-forest-darkest/90 border border-wheat-primary/70 flex items-center justify-center p-2 shadow-inner shrink-0">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="شعار الجمهورية العربية السورية">
+                            <polygon points="72,34 74.7,42.3 83.4,42.3 76.4,47.4 79.1,55.7 72,50.6 64.9,55.7 67.6,47.4 60.6,42.3 69.3,42.3" class="fill-wheat-dark dark:fill-wheat-primary"/>
+                            <polygon points="100,26 102.7,34.3 111.4,34.3 104.4,39.4 107.1,47.7 100,42.6 92.9,47.7 95.6,39.4 88.6,34.3 97.3,34.3" class="fill-wheat-dark dark:fill-wheat-primary"/>
+                            <polygon points="128,34 130.7,42.3 139.4,42.3 132.4,47.4 135.1,55.7 128,50.6 120.9,55.7 123.6,47.4 116.6,42.3 125.3,42.3" class="fill-wheat-dark dark:fill-wheat-primary"/>
+                            <path d="M98,55 C106,55 111,59 112,66 L113.5,79 C114,82 116,83 119,83 C131,83 140,73 140,61 L140,56 C140,52 142,50 146,50 L153,50 C158,50 162,52 166,56 L198,92 C192,93 185,92 180,88 L167,74 L165,76 L191,106 C184,107 177,106 172,101 L159,83 L157,85 L183,121 C176,121 169,119 165,114 L151,90 L149,91 L173,134 C166,134 159,131 156,125 L142,95 L140,96 L156,137 C149,136 143,133 140,127 L132,99 L130,100 L140,135 C133,134 128,130 126,124 L121,102 L119,103 L123,131 C117,130 113,126 112,120 L109,106 L105,115 C104,117 104,119 106,122 L117,138 C118,140 118,142 118,144 L125,151 L139,151 L139,155 L133,155 L137,160 L133,164 L131,158 L127,155 L123,155 L118,149 L115,149 L101,138 L124,167 L116,167 L107,151 L105,152 L114,175 L106,175 L102,155 L100,155 L100,179 L95,174 L95,155 L93,155 L89,175 L81,175 L90,152 L88,151 L79,167 L71,167 L94,138 L80,149 L77,149 L72,155 L68,155 L64,158 L62,164 L58,160 L62,155 L56,155 L56,151 L70,151 L77,144 C77,142 77,140 78,138 L89,122 C91,119 91,117 90,115 L86,106 L83,120 C82,126 78,130 72,131 L76,103 L74,102 L69,124 C67,130 62,134 55,135 L65,100 L63,99 L55,127 C52,133 46,136 39,137 L55,96 L53,95 L39,125 C36,131 29,134 22,134 L46,91 L44,90 L30,114 C26,119 19,121 12,121 L38,85 L36,83 L23,101 C18,106 11,107 4,106 L30,76 L28,74 L15,88 C10,92 3,93 -3,92 L29,56 C33,52 37,50 42,50 L49,50 C53,50 55,52 55,56 L55,61 C55,73 64,83 76,83 C79,83 81,82 82,79 L85,67 C86,64 84,62 81,62 C79,62 77,63 76,65 C75,62 76,59 79,57 L88,53 C91,52 94,55 98,55 Z" class="fill-wheat-dark dark:fill-wheat-primary"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-wheat-primary text-xs font-bold tracking-wide">مديرية التنمية الإدارية في ريف دمشق</div>
+                        <h1 class="text-lg sm:text-xl font-extrabold font-display text-white leading-tight">تحليل استبيان الاجتماع الشهري</h1>
+                        <p class="text-xs text-wheat-cream/90 mt-0.5">لوحة مؤشرات الأداء والتقرير التنفيذي التفاعلي (العينة: 20 مشاركاً)</p>
+                    </div>
+                </div>
+
+                <!-- التبويبات الرئيسية -->
+                <nav class="flex bg-forest-darkest/90 p-1 rounded-xl border border-wheat-primary/40 gap-1 w-full lg:w-auto justify-center">
+                    <button id="tab-btn-dashboard" onclick="switchTab('dashboard')" class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-wheat-primary text-forest-darkest shadow">
+                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                        <span>لوحة المؤشرات والتحليل</span>
+                    </button>
+                    <button id="tab-btn-slides" onclick="switchTab('slides')" class="flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-wheat-cream hover:text-white">
+                        <i data-lucide="presentation" class="w-4 h-4"></i>
+                        <span>عرض السلايدات التنفيذي (6)</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- التبويب 1: لوحة المؤشرات والتحليل (Dashboard) -->
+        <!-- ========================================================= -->
+        <section id="section-dashboard" class="fade-in space-y-6">
+
+            <!-- شريط الفلاتر التفاعلية -->
+            <div class="syid-card rounded-2xl p-4 sm:p-5 shadow-xs no-print">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="filter" class="w-5 h-5 text-wheat-dark dark:text-wheat-primary"></i>
+                        <h2 class="font-bold text-sm sm:text-base text-forest-deep dark:text-wheat-primary">فلاتر التحليل التفاعلي للبيانات الحقيقية</h2>
+                        <span id="filtered-count-badge" class="mr-2 px-2.5 py-0.5 rounded-full bg-forest-deep text-wheat-primary text-xs font-extrabold">20 / 20 رد</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 flex-1 lg:max-w-3xl">
+                        <!-- فلتر مستوى الرضا -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-charcoal-medium dark:text-wheat-cream/80 mb-1">مستوى الرضا العام</label>
+                            <select id="filter-satisfaction" onchange="applyFilters()" class="w-full bg-wheat-cream/70 dark:bg-charcoal-darkest border border-charcoal-medium/20 dark:border-wheat-primary/30 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal-darkest dark:text-wheat-cream focus:outline-none focus:border-forest-deep">
+                                <option value="all">الكل</option>
+                                <option value="راضٍ جداً">راضٍ جداً (9)</option>
+                                <option value="راضٍ">راضٍ (9)</option>
+                                <option value="مقبول">مقبول (2)</option>
+                            </select>
+                        </div>
+
+                        <!-- فلتر نوع المشاركة -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-charcoal-medium dark:text-wheat-cream/80 mb-1">نوع المشاركة</label>
+                            <select id="filter-identity" onchange="applyFilters()" class="w-full bg-wheat-cream/70 dark:bg-charcoal-darkest border border-charcoal-medium/20 dark:border-wheat-primary/30 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal-darkest dark:text-wheat-cream focus:outline-none focus:border-forest-deep">
+                                <option value="all">الكل</option>
+                                <option value="مجهول">مجهول الهوية (15)</option>
+                                <option value="معرّف">معرّف الاسم (5)</option>
+                            </select>
+                        </div>
+
+                        <!-- فلتر الحاجة لتحسين التنسيق -->
+                        <div>
+                            <label class="block text-[11px] font-bold text-charcoal-medium dark:text-wheat-cream/80 mb-1">الحاجة لتحسين التنسيق</label>
+                            <select id="filter-coordination" onchange="applyFilters()" class="w-full bg-wheat-cream/70 dark:bg-charcoal-darkest border border-charcoal-medium/20 dark:border-wheat-primary/30 rounded-xl px-3 py-2 text-xs font-semibold text-charcoal-darkest dark:text-wheat-cream focus:outline-none focus:border-forest-deep">
+                                <option value="all">الكل</option>
+                                <option value="نعم بشكل كبير">نعم بشكل كبير (6)</option>
+                                <option value="نعم إلى حد ما">نعم إلى حد ما (11)</option>
+                                <option value="لا">لا (1)</option>
+                                <option value="غير محدد">غير محدد (2)</option>
+                            </select>
+                        </div>
+
+                        <!-- زر إعادة الضبط -->
+                        <div class="flex items-end">
+                            <button onclick="resetFilters()" class="w-full bg-wheat-cream dark:bg-forest-deep hover:bg-wheat-primary/40 text-forest-darkest dark:text-wheat-cream border border-charcoal-medium/20 dark:border-wheat-primary/40 rounded-xl py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>إعادة ضبط</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقات مؤشرات الأداء الرئيسية الست (KPI Cards) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 1. إجمالي الردود -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-forest-darkest dark:border-r-wheat-primary">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-charcoal-medium dark:text-wheat-cream/80">إجمالي المشاركين بالاستبيان</span>
+                        <div class="w-9 h-9 rounded-xl bg-wheat-cream dark:bg-forest-deep text-forest-darkest dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-total" class="text-3xl font-extrabold font-display text-charcoal-darkest dark:text-white mt-2">20</div>
+                    <div id="kpi-total-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">15 مجهول (75%) • 5 معرّف (25%)</div>
+                </div>
+
+                <!-- 2. الرضا العام الإيجابي -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-forest-light">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-forest-deep dark:text-wheat-primary">الرضا العام الإيجابي</span>
+                        <div class="w-9 h-9 rounded-xl bg-forest-light/15 text-forest-deep dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="smile" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-satisfaction" class="text-3xl font-extrabold font-display text-forest-deep dark:text-white mt-2">90%</div>
+                    <div id="kpi-satisfaction-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">45% راضٍ جداً • 45% راضٍ • 10% مقبول</div>
+                </div>
+
+                <!-- 3. وضوح الأهداف والمحاور -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-wheat-primary">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-wheat-dark dark:text-wheat-primary">وضوح الأهداف والمحاور</span>
+                        <div class="w-9 h-9 rounded-xl bg-wheat-cream dark:bg-forest-deep text-wheat-dark dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="target" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-clarity" class="text-3xl font-extrabold font-display text-wheat-dark dark:text-wheat-primary mt-2">90%</div>
+                    <div id="kpi-clarity-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">60% واضحة جداً • 30% واضحة • 10% إلى حد ما</div>
+                </div>
+
+                <!-- 4. تقييم إدارة الاجتماع -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-forest-deep">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-forest-deep dark:text-wheat-primary">إدارة الاجتماع وتنظيم المداخلات</span>
+                        <div class="w-9 h-9 rounded-xl bg-forest-light/15 text-forest-deep dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-management" class="text-3xl font-extrabold font-display text-forest-deep dark:text-white mt-2">90%</div>
+                    <div id="kpi-management-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">50% ممتاز • 40% جيد جداً • 5% جيد • 5% مقبول</div>
+                </div>
+
+                <!-- 5. أهمية عقد الاجتماع الشهري -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-wheat-dark">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-wheat-dark dark:text-wheat-primary">أهمية عقد الاجتماع الشهري</span>
+                        <div class="w-9 h-9 rounded-xl bg-wheat-cream dark:bg-forest-deep text-wheat-dark dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-importance" class="text-3xl font-extrabold font-display text-wheat-dark dark:text-wheat-primary mt-2">89.5%</div>
+                    <div id="kpi-importance-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">17 من أصل 19 مجيباً (مهم ومهم جداً)</div>
+                </div>
+
+                <!-- 6. الحاجة لتحسين التنسيق بين الدوائر -->
+                <div class="syid-card rounded-2xl p-5 shadow-xs border-r-4 border-r-umber-primary">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-umber-primary dark:text-wheat-primary">الحاجة لتحسين التنسيق</span>
+                        <div class="w-9 h-9 rounded-xl bg-umber-primary/10 dark:bg-umber-darkest text-umber-primary dark:text-wheat-primary flex items-center justify-center">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                    <div id="kpi-coord" class="text-3xl font-extrabold font-display text-umber-primary dark:text-white mt-2">94.4%</div>
+                    <div id="kpi-coord-sub" class="text-xs text-charcoal-medium dark:text-wheat-cream/75 mt-1">17 من أصل 18 مجيباً أكدوا الحاجة للتنسيق</div>
+                </div>
+            </div>
+
+            <!-- الصف الأول من الرسوم البيانية: الرضا العام + أبرز المعوقات -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="syid-card rounded-2xl p-5 shadow-xs flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4">
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">الرضا العام عن الاجتماع</h3>
+                        <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">توزيع إجابات المشاركين حول مستوى الرضا</p>
+                    </div>
+                    <div class="relative h-64 flex-1 flex items-center justify-center">
+                        <canvas id="chartSatisfaction"></canvas>
+                    </div>
+                </div>
+
+                <div class="syid-card rounded-2xl p-5 shadow-xs lg:col-span-2 flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">أبرز المعوقات التي تواجه الموظفين</h3>
+                            <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">سؤال متعدد الاختيارات (إجمالي 34 اختياراً من 17 مجيباً في العينة الكاملة)</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-umber-primary/10 text-umber-primary dark:text-wheat-primary text-xs font-bold">تحليل المعوقات</span>
+                    </div>
+                    <div class="relative h-64 flex-1">
+                        <canvas id="chartObstacles"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصف الثاني من الرسوم البيانية: الإجراءات المقترحة + موضوعات الأولوية -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="syid-card rounded-2xl p-5 shadow-xs flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4">
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">الإجراءات المقترحة لتجاوز المعوقات</h3>
+                        <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">إجمالي 42 اختياراً من 18 مجيباً في العينة الكاملة</p>
+                    </div>
+                    <div class="relative h-72 flex-1">
+                        <canvas id="chartSolutions"></canvas>
+                    </div>
+                </div>
+
+                <div class="syid-card rounded-2xl p-5 shadow-xs flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4">
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">موضوعات الأولوية للاجتماع القادم</h3>
+                        <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">إجمالي 55 اختياراً من 19 مجيباً في العينة الكاملة</p>
+                    </div>
+                    <div class="relative h-72 flex-1">
+                        <canvas id="chartPriorities"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الصف الثالث: رسوم المقارنة (الوقت والارتباط والمهام + التفضيلات التنظيمية) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="syid-card rounded-2xl p-5 shadow-xs flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4">
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">تقييم الوقت، الارتباط بالواقع، وتوضيح المهام</h3>
+                        <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">مقارنة المحاور التنظيمية الثلاثة ضمن العينة المفلترة</p>
+                    </div>
+                    <div class="relative h-64 flex-1">
+                        <canvas id="chartFactors"></canvas>
+                    </div>
+                </div>
+
+                <div class="syid-card rounded-2xl p-5 shadow-xs flex flex-col">
+                    <div class="border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-4">
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base">التفضيلات التنظيمية للاجتماعات القادمة</h3>
+                        <p class="text-xs text-charcoal-medium dark:text-wheat-cream/70">إرسال جدول الأعمال مسبقاً وعرض التجارب الناجحة</p>
+                    </div>
+                    <div class="relative h-64 flex-1">
+                        <canvas id="chartPreferences"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم المقترحات النوعية والمفتوحة (8 مشاركات) -->
+            <div class="syid-card rounded-2xl p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-wheat-cream dark:border-wheat-primary/20 pb-3 mb-5">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="message-square-quote" class="w-5 h-5 text-wheat-dark dark:text-wheat-primary"></i>
+                        <h3 class="font-bold text-forest-deep dark:text-wheat-primary text-base sm:text-lg">المقترحات النوعية والملاحظات المفتوحة (8 مشاركات)</h3>
+                    </div>
+                    <span class="text-xs font-bold bg-wheat-cream dark:bg-forest-deep text-forest-deep dark:text-wheat-primary px-3 py-1 rounded-lg">مصنفة حسب المحور</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-wheat-cream/55 dark:bg-charcoal-darkest border-r-4 border-r-forest-deep dark:border-r-wheat-primary space-y-2">
+                        <div class="flex items-center gap-2 text-forest-deep dark:text-wheat-primary font-bold text-sm">
+                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            <span>تنظيم الاجتماعات وجدول الأعمال</span>
+                        </div>
+                        <ul class="text-xs text-charcoal-darkest dark:text-wheat-cream/90 space-y-2 list-disc pr-4 leading-relaxed">
+                            <li>إرسال جدول الأعمال والمحاور قبل موعد الاجتماع بوقت كافٍ لتحضير الملاحظات.</li>
+                            <li>تحديد سقف زمني لكل مداخلة والالتزام بالوقت المخصص.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-wheat-cream/55 dark:bg-charcoal-darkest border-r-4 border-r-wheat-dark space-y-2">
+                        <div class="flex items-center gap-2 text-wheat-dark dark:text-wheat-primary font-bold text-sm">
+                            <i data-lucide="layers" class="w-4 h-4"></i>
+                            <span>التخصصية وفصل الفئات</span>
+                        </div>
+                        <ul class="text-xs text-charcoal-darkest dark:text-wheat-cream/90 space-y-2 list-disc pr-4 leading-relaxed">
+                            <li>عقد لقاءات تخصصية منفصلة حسب طبيعة عمل كل دائرة لرفع عمق النقاش.</li>
+                            <li>تخصيص محاور دقيقة للمراكز الفرعية والوحدات الإدارية.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-wheat-cream/55 dark:bg-charcoal-darkest border-r-4 border-r-umber-primary space-y-2">
+                        <div class="flex items-center gap-2 text-umber-primary dark:text-wheat-primary font-bold text-sm">
+                            <i data-lucide="user-check" class="w-4 h-4"></i>
+                            <span>تحديد المهام والصلاحيات</span>
+                        </div>
+                        <ul class="text-xs text-charcoal-darkest dark:text-wheat-cream/90 space-y-2 list-disc pr-4 leading-relaxed">
+                            <li>توثيق المخرجات بوضوح وتسمية المسؤول المباشر والمهلة الزمنية لكل قرار.</li>
+                            <li>متابعة تنفيذ توصيات الاجتماع السابق في مطلع كل اجتماع جديد.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-wheat-cream/55 dark:bg-charcoal-darkest border-r-4 border-r-forest-light space-y-2">
+                        <div class="flex items-center gap-2 text-forest-light dark:text-wheat-primary font-bold text-sm">
+                            <i data-lucide="presentation" class="w-4 h-4"></i>
+                            <span>ورشات العمل الأسبوعية</span>
+                        </div>
+                        <ul class="text-xs text-charcoal-darkest dark:text-wheat-cream/90 space-y-2 list-disc pr-4 leading-relaxed">
+                            <li>تنظيم جلسات وورشات عمل قصيرة لتبادل التجارب الناجحة وحل المعوقات اليومية.</li>
+                            <li>تعزيز قنوات التواصل المباشر والسريع بين الدوائر خلال الأسبوع.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- التبويب 2: عرض السلايدات التنفيذي (6 شرائح احترافية) -->
+        <!-- ========================================================= -->
+        <section id="section-slides" class="hidden fade-in space-y-5">
+
+            <!-- شريط التحكم بالسلايدات -->
+            <div class="syid-card rounded-2xl p-4 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-forest-deep text-wheat-primary text-xs font-extrabold">عرض تنفيذي</span>
+                    <span id="slide-title-indicator" class="text-sm font-bold text-charcoal-darkest dark:text-wheat-cream">الشريحة 1 من 6: الغلاف الرسمي</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1.5 ml-2" id="slide-dots-container">
+                        <!-- يتم توليد النقاط ديناميكياً -->
+                    </div>
+                    <button onclick="prevSlide()" class="px-3.5 py-2 rounded-xl bg-wheat-cream dark:bg-forest-deep hover:bg-wheat-primary/40 text-charcoal-darkest dark:text-wheat-cream text-xs font-bold flex items-center gap-1 border border-charcoal-medium/15 transition">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        <span>السابق</span>
+                    </button>
+                    <button onclick="nextSlide()" class="px-3.5 py-2 rounded-xl bg-forest-deep hover:bg-forest-darkest text-white text-xs font-bold flex items-center gap-1 border border-wheat-primary/40 transition">
+                        <span>التالي</span>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="toggleSlidesFullscreen()" class="p-2 rounded-xl bg-wheat-cream dark:bg-forest-deep text-forest-deep dark:text-wheat-primary border border-charcoal-medium/15" title="ملء الشاشة">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التقدم العلوي -->
+            <div class="w-full h-1.5 bg-wheat-primary/30 rounded-full overflow-hidden no-print">
+                <div id="slide-progress-bar" class="h-full bg-forest-deep dark:bg-wheat-primary transition-all duration-300" style="width: 16.66%"></div>
+            </div>
+
+            <!-- حاوية السلايدات الست -->
+            <div id="slides-deck" class="rounded-2xl shadow-xl border-2 border-wheat-primary overflow-hidden bg-white dark:bg-forest-darkest">
+
+                <!-- الشريحة 1: الغلاف الرسمي -->
+                <div class="slide-panel print-slide syid-header-bg text-white p-8 sm:p-14 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-wheat-primary/35 pb-8">
+                        <div class="flex items-center gap-5 text-center md:text-right">
+                            <div class="w-24 h-24 rounded-2xl bg-forest-darkest border-2 border-wheat-primary p-3 shrink-0 mx-auto md:mx-0">
+                                <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="72,34 74.7,42.3 83.4,42.3 76.4,47.4 79.1,55.7 72,50.6 64.9,55.7 67.6,47.4 60.6,42.3 69.3,42.3" fill="#b9a779"/>
+                                    <polygon points="100,26 102.7,34.3 111.4,34.3 104.4,39.4 107.1,47.7 100,42.6 92.9,47.7 95.6,39.4 88.6,34.3 97.3,34.3" fill="#b9a779"/>
+                                    <polygon points="128,34 130.7,42.3 139.4,42.3 132.4,47.4 135.1,55.7 128,50.6 120.9,55.7 123.6,47.4 116.6,42.3 125.3,42.3" fill="#b9a779"/>
+                                    <path d="M98,55 C106,55 111,59 112,66 L113.5,79 C114,82 116,83 119,83 C131,83 140,73 140,61 L140,56 C140,52 142,50 146,50 L153,50 C158,50 162,52 166,56 L198,92 C192,93 185,92 180,88 L167,74 L165,76 L191,106 C184,107 177,106 172,101 L159,83 L157,85 L183,121 C176,121 169,119 165,114 L151,90 L149,91 L173,134 C166,134 159,131 156,125 L142,95 L140,96 L156,137 C149,136 143,133 140,127 L132,99 L130,100 L140,135 C133,134 128,130 126,124 L121,102 L119,103 L123,131 C117,130 113,126 112,120 L109,106 L105,115 C104,117 104,119 106,122 L117,138 C118,140 118,142 118,144 L125,151 L139,151 L139,155 L133,155 L137,160 L133,164 L131,158 L127,155 L123,155 L118,149 L115,149 L101,138 L124,167 L116,167 L107,151 L105,152 L114,175 L106,175 L102,155 L100,155 L100,179 L95,174 L95,155 L93,155 L89,175 L81,175 L90,152 L88,151 L79,167 L71,167 L94,138 L80,149 L77,149 L72,155 L68,155 L64,158 L62,164 L58,160 L62,155 L56,155 L56,151 L70,151 L77,144 C77,142 77,140 78,138 L89,122 C91,119 91,117 90,115 L86,106 L83,120 C82,126 78,130 72,131 L76,103 L74,102 L69,124 C67,130 62,134 55,135 L65,100 L63,99 L55,127 C52,133 46,136 39,137 L55,96 L53,95 L39,125 C36,131 29,134 22,134 L46,91 L44,90 L30,114 C26,119 19,121 12,121 L38,85 L36,83 L23,101 C18,106 11,107 4,106 L30,76 L28,74 L15,88 C10,92 3,93 -3,92 L29,56 C33,52 37,50 42,50 L49,50 C53,50 55,52 55,56 L55,61 C55,73 64,83 76,83 C79,83 81,82 82,79 L85,67 C86,64 84,62 81,62 C79,62 77,63 76,65 C75,62 76,59 79,57 L88,53 C91,52 94,55 98,55 Z" fill="#b9a779"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-wheat-primary font-bold text-sm">الجمهورية العربية السورية • وزارة التنمية الإدارية</div>
+                                <h2 class="text-2xl sm:text-4xl font-extrabold font-display text-white mt-1">التقرير التنفيذي لاستبيان الاجتماع الشهري</h2>
+                                <p class="text-wheat-cream text-sm sm:text-base mt-2">مديرية التنمية الإدارية في ريف دمشق</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
+                        <div class="bg-forest-darkest/90 border border-wheat-primary/50 rounded-2xl p-5 text-center">
+                            <div class="text-xs text-wheat-primary">فترة جمع البيانات</div>
+                            <div class="text-lg font-extrabold text-white mt-1">6 - 13 كانون الأول 2026</div>
+                        </div>
+                        <div class="bg-forest-darkest/90 border border-wheat-primary/50 rounded-2xl p-5 text-center">
+                            <div class="text-xs text-wheat-primary">إجمالي حجم العينة</div>
+                            <div class="text-2xl font-extrabold text-wheat-primary mt-1 font-display">20 مشاركاً</div>
+                        </div>
+                        <div class="bg-forest-darkest/90 border border-wheat-primary/50 rounded-2xl p-5 text-center">
+                            <div class="text-xs text-wheat-primary">طبيعة المشاركة</div>
+                            <div class="text-lg font-extrabold text-white mt-1">15 مجهول • 5 معرّف</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs text-wheat-primary border-t border-wheat-primary/25 pt-4">
+                        <span>الهوية البصرية الرسمية للجمهورية العربية السورية</span>
+                        <span>شريحة 1 / 6</span>
+                    </div>
+                </div>
+
+                <!-- الشريحة 2: الملخص التنفيذي -->
+                <div class="slide-panel print-slide hidden bg-white dark:bg-forest-darkest p-8 sm:p-12 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div>
+                        <div class="border-b-2 border-wheat-primary pb-4 mb-6">
+                            <span class="text-xs font-bold text-wheat-dark dark:text-wheat-primary">الملخص التنفيذي</span>
+                            <h3 class="text-2xl font-extrabold font-display text-forest-deep dark:text-white">مؤشرات الرضا والأداء الرئيسية</h3>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-forest-light">
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/80">الرضا العام الإيجابي</div>
+                                <div class="text-3xl font-extrabold text-forest-deep dark:text-white font-display mt-1">90%</div>
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/70 mt-1">9 راضٍ جداً • 9 راضٍ • 2 مقبول</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-wheat-primary">
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/80">وضوح الأهداف والمحاور</div>
+                                <div class="text-3xl font-extrabold text-wheat-dark dark:text-wheat-primary font-display mt-1">90%</div>
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/70 mt-1">12 واضحة جداً • 6 واضحة</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-forest-deep">
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/80">إدارة الاجتماع وتنظيم المداخلات</div>
+                                <div class="text-3xl font-extrabold text-forest-deep dark:text-white font-display mt-1">90%</div>
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/70 mt-1">10 ممتاز • 8 جيد جداً</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-wheat-dark">
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/80">أهمية الاجتماع الشهري</div>
+                                <div class="text-3xl font-extrabold text-wheat-dark dark:text-wheat-primary font-display mt-1">89.5%</div>
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/70 mt-1">17 من أصل 19 مجيباً</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-umber-primary/10 dark:bg-umber-darkest/70 border-r-4 border-umber-primary">
+                                <div class="text-xs text-umber-primary dark:text-wheat-primary">الحاجة لتحسين التنسيق</div>
+                                <div class="text-3xl font-extrabold text-umber-primary dark:text-white font-display mt-1">94.4%</div>
+                                <div class="text-xs text-umber-dark dark:text-wheat-cream/80 mt-1">17 من أصل 18 مجيباً</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-forest-light">
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/80">إرسال جدول الأعمال مسبقاً</div>
+                                <div class="text-3xl font-extrabold text-forest-deep dark:text-white font-display mt-1">65%</div>
+                                <div class="text-xs text-charcoal-medium dark:text-wheat-cream/70 mt-1">13 يؤيدون • 7 لا فرق</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-charcoal-medium dark:text-wheat-cream/70 border-t border-wheat-cream dark:border-wheat-primary/20 pt-4">
+                        <span>مديرية التنمية الإدارية في ريف دمشق</span>
+                        <span>شريحة 2 / 6</span>
+                    </div>
+                </div>
+
+                <!-- الشريحة 3: تحليل المعوقات الرئيسية -->
+                <div class="slide-panel print-slide hidden bg-white dark:bg-forest-darkest p-8 sm:p-12 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div class="flex-1 flex flex-col">
+                        <div class="border-b-2 border-umber-primary pb-4 mb-5">
+                            <span class="text-xs font-bold text-umber-primary dark:text-wheat-primary">تشخيص التحديات</span>
+                            <h3 class="text-2xl font-extrabold font-display text-umber-darkest dark:text-white">أبرز المعوقات الرئيسية في العمل (34 اختياراً)</h3>
+                        </div>
+                        <div class="relative h-72 flex-1">
+                            <canvas id="slideChartObstacles"></canvas>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-charcoal-medium dark:text-wheat-cream/70 border-t border-wheat-cream dark:border-wheat-primary/20 pt-4 mt-4">
+                        <span>تتصدر الإجراءات الإدارية والروتين (9) ونقص الكوادر (7) ونقص البيانات (6) قائمة المعوقات</span>
+                        <span>شريحة 3 / 6</span>
+                    </div>
+                </div>
+
+                <!-- الشريحة 4: الحلول المقترحة وأولويات الاجتماع القادم -->
+                <div class="slide-panel print-slide hidden bg-white dark:bg-forest-darkest p-8 sm:p-12 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div>
+                        <div class="border-b-2 border-forest-deep dark:border-wheat-primary pb-4 mb-6">
+                            <span class="text-xs font-bold text-forest-light dark:text-wheat-primary">توجهات التطوير</span>
+                            <h3 class="text-2xl font-extrabold font-display text-forest-deep dark:text-white">الحلول المقترحة وأولويات الاجتماع القادم</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-wheat-cream/50 dark:bg-charcoal-darkest p-5 rounded-2xl border border-wheat-primary/40 space-y-2.5">
+                                <h4 class="font-bold text-forest-deep dark:text-wheat-primary text-sm">الإجراءات المقترحة (42 اختياراً):</h4>
+                                <div class="text-xs space-y-2 text-charcoal-darkest dark:text-wheat-cream">
+                                    <div class="flex justify-between"><span>التدريب ورفع الكفاءة</span><strong>10</strong></div>
+                                    <div class="flex justify-between"><span>إعادة تنظيم وتوزيع المهام</span><strong>8</strong></div>
+                                    <div class="flex justify-between"><span>تطوير الإجراءات الإدارية</span><strong>8</strong></div>
+                                    <div class="flex justify-between"><span>تعزيز التنسيق والتواصل</span><strong>8</strong></div>
+                                    <div class="flex justify-between"><span>توفير التجهيزات والموارد</span><strong>7</strong></div>
+                                    <div class="flex justify-between"><span>دعم المراكز الفرعية</span><strong>1</strong></div>
+                                </div>
+                            </div>
+                            <div class="bg-wheat-cream/50 dark:bg-charcoal-darkest p-5 rounded-2xl border border-forest-light/40 space-y-2.5">
+                                <h4 class="font-bold text-forest-deep dark:text-wheat-primary text-sm">موضوعات الأولوية القادمة (55 اختياراً):</h4>
+                                <div class="text-xs space-y-2 text-charcoal-darkest dark:text-wheat-cream">
+                                    <div class="flex justify-between"><span>مناقشة معوقات العمل</span><strong>13</strong></div>
+                                    <div class="flex justify-between"><span>تطوير الإجراءات وتبسيطها</span><strong>10</strong></div>
+                                    <div class="flex justify-between"><span>التحول الرقمي</span><strong>10</strong></div>
+                                    <div class="flex justify-between"><span>تقييم أداء الدوائر</span><strong>8</strong></div>
+                                    <div class="flex justify-between"><span>التدريب وبناء القدرات</span><strong>7</strong></div>
+                                    <div class="flex justify-between"><span>متابعة تنفيذ القرارات السابقة</span><strong>6</strong></div>
+                                    <div class="flex justify-between"><span>توفر مستودع خاص</span><strong>1</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-charcoal-medium dark:text-wheat-cream/70 border-t border-wheat-cream dark:border-wheat-primary/20 pt-4 mt-4">
+                        <span>مديرية التنمية الإدارية في ريف دمشق</span>
+                        <span>شريحة 4 / 6</span>
+                    </div>
+                </div>
+
+                <!-- الشريحة 5: خلاصة المقترحات النوعية -->
+                <div class="slide-panel print-slide hidden bg-white dark:bg-forest-darkest p-8 sm:p-12 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div>
+                        <div class="border-b-2 border-wheat-dark pb-4 mb-6">
+                            <span class="text-xs font-bold text-wheat-dark dark:text-wheat-primary">صوت الموظفين</span>
+                            <h3 class="text-2xl font-extrabold font-display text-forest-deep dark:text-white">خلاصة المقترحات النوعية والملاحظات الميدانية</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-forest-deep">
+                                <h4 class="font-bold text-forest-deep dark:text-wheat-primary mb-1">1. تنظيم الاجتماعات وجدول الأعمال</h4>
+                                <p class="text-xs text-charcoal-darkest dark:text-wheat-cream/85 leading-relaxed">إرسال جدول الأعمال والمحاور مسبقاً وتحديد سقف زمني للمداخلات لرفع الكفاءة.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-wheat-dark">
+                                <h4 class="font-bold text-wheat-dark dark:text-wheat-primary mb-1">2. التخصصية وفصل الفئات</h4>
+                                <p class="text-xs text-charcoal-darkest dark:text-wheat-cream/85 leading-relaxed">عقد اجتماعات تخصصية لكل دائرة لمعالجة تفاصيلها الدقيقة بعمق أكبر.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-umber-primary">
+                                <h4 class="font-bold text-umber-primary dark:text-wheat-primary mb-1">3. تحديد المهام والصلاحيات</h4>
+                                <p class="text-xs text-charcoal-darkest dark:text-wheat-cream/85 leading-relaxed">توثيق مخرجات الاجتماع وتعيين مسؤول مباشر ومهلة واضحة لكل توصية.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-wheat-cream/60 dark:bg-charcoal-darkest border-r-4 border-forest-light">
+                                <h4 class="font-bold text-forest-light dark:text-wheat-primary mb-1">4. ورشات العمل الأسبوعية</h4>
+                                <p class="text-xs text-charcoal-darkest dark:text-wheat-cream/85 leading-relaxed">عقد جلسات قصيرة أسبوعياً لتبادل التجارب الناجحة وتسريع حل المعوقات اليومية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-charcoal-medium dark:text-wheat-cream/70 border-t border-wheat-cream dark:border-wheat-primary/20 pt-4 mt-4">
+                        <span>مستخلص من 8 مشاركات نوعية مفتوحة</span>
+                        <span>شريحة 5 / 6</span>
+                    </div>
+                </div>
+
+                <!-- الشريحة 6: خارطة طريق التحسين والتوصيات التنفيذية -->
+                <div class="slide-panel print-slide hidden bg-wheat-cream/40 dark:bg-charcoal-darkest p-8 sm:p-12 min-h-[500px] flex flex-col justify-between fade-in">
+                    <div>
+                        <div class="border-b-2 border-forest-deep dark:border-wheat-primary pb-4 mb-6">
+                            <span class="text-xs font-bold text-forest-deep dark:text-wheat-primary">التوصيات التنفيذية</span>
+                            <h3 class="text-2xl font-extrabold font-display text-forest-deep dark:text-white">خارطة طريق التحسين المقترحة</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div class="bg-white dark:bg-forest-darkest p-5 rounded-2xl border-t-4 border-t-umber-primary shadow-xs space-y-2.5">
+                                <span class="text-xs font-extrabold text-umber-primary dark:text-wheat-primary">المدى الفوري (خلال أسبوعين)</span>
+                                <h4 class="font-bold text-sm text-charcoal-darkest dark:text-white">التنظيم المسبق</h4>
+                                <ul class="text-xs text-charcoal-medium dark:text-wheat-cream/85 list-disc pr-4 space-y-1.5 leading-relaxed">
+                                    <li>تعميم جدول الأعمال قبل الاجتماع بـ 48 ساعة.</li>
+                                    <li>تخصيص بند لمتابعة القرارات السابقة.</li>
+                                    <li>ضبط وقت المداخلات.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-forest-darkest p-5 rounded-2xl border-t-4 border-t-wheat-dark shadow-xs space-y-2.5">
+                                <span class="text-xs font-extrabold text-wheat-dark dark:text-wheat-primary">المدى المتوسط (1-3 أشهر)</span>
+                                <h4 class="font-bold text-sm text-charcoal-darkest dark:text-white">تبسيط الإجراءات والتدريب</h4>
+                                <ul class="text-xs text-charcoal-medium dark:text-wheat-cream/85 list-disc pr-4 space-y-1.5 leading-relaxed">
+                                    <li>إعادة هندسة وتبسيط الإجراءات الروتينية.</li>
+                                    <li>إطلاق برامج تدريبية لرفع الكفاءة.</li>
+                                    <li>إعادة توزيع المهام حسب العبء.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-forest-darkest p-5 rounded-2xl border-t-4 border-t-forest-light shadow-xs space-y-2.5">
+                                <span class="text-xs font-extrabold text-forest-light dark:text-wheat-primary">المدى المستمر</span>
+                                <h4 class="font-bold text-sm text-charcoal-darkest dark:text-white">التنسيق والتحول الرقمي</h4>
+                                <ul class="text-xs text-charcoal-medium dark:text-wheat-cream/85 list-disc pr-4 space-y-1.5 leading-relaxed">
+                                    <li>مأسسة التنسيق الدوري بين الدوائر.</li>
+                                    <li>عرض تجربة ناجحة في كل اجتماع.</li>
+                                    <li>القياس الشهري لتطور مؤشرات الرضا.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-charcoal-medium dark:text-wheat-cream/70 border-t border-charcoal-medium/15 dark:border-wheat-primary/20 pt-4 mt-4">
+                        <span>الجمهورية العربية السورية • مديرية التنمية الإدارية في ريف دمشق</span>
+                        <span>شريحة 6 / 6</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-forest-darkest text-wheat-cream/90 border-t-2 border-wheat-primary py-4 px-4 mt-10 no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+            <span>الجمهورية العربية السورية • مديرية التنمية الإدارية في ريف دمشق</span>
+            <span class="text-wheat-primary">تقرير استبيان الاجتماع الشهري (كانون الأول 2026)</span>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- البيانات الفعلية الـ 20 والبرمجة التفاعلية -->
+    <!-- ========================================================= -->
+    <script>
+        // مصفوفة البيانات الحقيقية الكاملة (20 مشاركاً - مطابقة تماماً للأرقام المرفقة)
+        const surveyData = [
+            { id: 1, date: '2026-12-06', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'نقص الكوادر البشرية'], solutions: ['التدريب ورفع الكفاءة', 'تطوير الإجراءات الإدارية', 'تعزيز التنسيق والتواصل'], priorities: ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'التحول الرقمي'] },
+            { id: 2, date: '2026-12-06', identity: 'معرّف', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'نقص المعلومات والبيانات'], solutions: ['التدريب ورفع الكفاءة', 'إعادة تنظيم وتوزيع المهام'], priorities: ['مناقشة معوقات العمل', 'التحول الرقمي', 'تقييم أداء الدوائر'] },
+            { id: 3, date: '2026-12-07', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص الكوادر البشرية', 'نقص التجهيزات التقنية'], solutions: ['توفير التجهيزات والموارد', 'التدريب ورفع الكفاءة'], priorities: ['مناقشة معوقات العمل', 'التدريب وبناء القدرات', 'تطوير الإجراءات وتبسيطها'] },
+            { id: 4, date: '2026-12-07', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'ضغط العمل وتراكم المهام'], solutions: ['تطوير الإجراءات الإدارية', 'إعادة تنظيم وتوزيع المهام', 'تعزيز التنسيق والتواصل'], priorities: ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'متابعة تنفيذ القرارات السابقة'] },
+            { id: 5, date: '2026-12-07', identity: 'معرّف', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص الكوادر البشرية', 'نقص المعلومات والبيانات'], solutions: ['التدريب ورفع الكفاءة', 'توفير التجهيزات والموارد'], priorities: ['التحول الرقمي', 'تقييم أداء الدوائر', 'التدريب وبناء القدرات'] },
+            { id: 6, date: '2026-12-08', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب جداً', roles: 'بدرجة كبيرة', coord: 'نعم بشكل كبير', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'ضعف التنسيق بين الدوائر'], solutions: ['تعزيز التنسيق والتواصل', 'تطوير الإجراءات الإدارية'], priorities: ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'التحول الرقمي'] },
+            { id: 7, date: '2026-12-08', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص الكوادر البشرية', 'نقص المعلومات والبيانات'], solutions: ['إعادة تنظيم وتوزيع المهام', 'التدريب ورفع الكفاءة'], priorities: ['مناقشة معوقات العمل', 'التحول الرقمي', 'تقييم أداء الدوائر'] },
+            { id: 8, date: '2026-12-08', identity: 'معرّف', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'نقص التجهيزات التقنية'], solutions: ['توفير التجهيزات والموارد', 'تطوير الإجراءات الإدارية', 'تعزيز التنسيق والتواصل'], priorities: ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'متابعة تنفيذ القرارات السابقة'] },
+            { id: 9, date: '2026-12-09', identity: 'مجهول', satisfaction: 'راضٍ جداً', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص الكوادر البشرية', 'ضغط العمل وتراكم المهام'], solutions: ['إعادة تنظيم وتوزيع المهام', 'التدريب ورفع الكفاءة', 'دعم المراكز الفرعية'], priorities: ['مناقشة معوقات العمل', 'التدريب وبناء القدرات', 'توفر مستودع خاص'] },
+            { id: 10, date: '2026-12-09', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'ممتاز', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'نقص المعلومات والبيانات'], solutions: ['تطوير الإجراءات الإدارية', 'تعزيز التنسيق والتواصل'], priorities: ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'التحول الرقمي'] },
+            { id: 11, date: '2026-12-09', identity: 'معرّف', satisfaction: 'راضٍ', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص الكوادر البشرية', 'ضعف التنسيق بين الدوائر'], solutions: ['تعزيز التنسيق والتواصل', 'إعادة تنظيم وتوزيع المهام'], priorities: ['مناقشة معوقات العمل', 'تقييم أداء الدوائر', 'متابعة تنفيذ القرارات السابقة'] },
+            { id: 12, date: '2026-12-10', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة جداً', relevance: 'نعم بشكل كبير', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة كبيرة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['الإجراءات الإدارية والروتين', 'نقص التجهيزات التقنية'], solutions: ['توفير التجهيزات والموارد', 'التدريب ورفع الكفاءة'], priorities: ['التحول الرقمي', 'تطوير الإجراءات وتبسيطها', 'التدريب وبناء القدرات'] },
+            { id: 13, date: '2026-12-10', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'نعم بشكل كبير', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة متوسطة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'نعم', agenda: 'نعم', obstacles: ['نقص المعلومات والبيانات', 'ضغط العمل وتراكم المهام'], solutions: ['إعادة تنظيم وتوزيع المهام', 'تطوير الإجراءات الإدارية'], priorities: ['مناقشة معوقات العمل', 'التحول الرقمي', 'تقييم أداء الدوائر'] },
+            { id: 14, date: '2026-12-10', identity: 'معرّف', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'نعم بشكل كبير', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة متوسطة', coord: 'نعم إلى حد ما', importance: 'مهم جداً', cases: 'ربما', agenda: 'لا فرق لدي', obstacles: ['الإجراءات الإدارية والروتين', 'أخرى'], solutions: ['تطوير الإجراءات الإدارية', 'تعزيز التنسيق والتواصل'], priorities: ['تطوير الإجراءات وتبسيطها', 'متابعة تنفيذ القرارات السابقة', 'التدريب وبناء القدرات'] },
+            { id: 15, date: '2026-12-11', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'نعم بشكل كبير', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة متوسطة', coord: 'نعم إلى حد ما', importance: 'مهم', cases: 'ربما', agenda: 'لا فرق لدي', obstacles: ['نقص الكوادر البشرية', 'نقص المعلومات والبيانات'], solutions: ['التدريب ورفع الكفاءة', 'توفير التجهيزات والموارد'], priorities: ['مناقشة معوقات العمل', 'التحول الرقمي', 'تقييم أداء الدوائر'] },
+            { id: 16, date: '2026-12-11', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'إلى حد ما', management: 'جيد جداً', duration: 'مناسب', roles: 'بدرجة متوسطة', coord: 'نعم إلى حد ما', importance: 'مهم', cases: 'ربما', agenda: 'لا فرق لدي', obstacles: ['الإجراءات الإدارية والروتين', 'ضعف التنسيق بين الدوائر'], solutions: ['تعزيز التنسيق والتواصل', 'توفير التجهيزات والموارد'], priorities: ['تطوير الإجراءات وتبسيطها', 'تقييم أداء الدوائر', 'التدريب وبناء القدرات'] },
+            { id: 17, date: '2026-12-12', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'إلى حد ما', management: 'جيد جداً', duration: 'أطول من اللازم', roles: 'بدرجة متوسطة', coord: 'نعم إلى حد ما', importance: 'مهم', cases: 'ربما', agenda: 'لا فرق لدي', obstacles: ['أخرى', 'أخرى'], solutions: ['التدريب ورفع الكفاءة', 'إعادة تنظيم وتوزيع المهام', 'تطوير الإجراءات الإدارية'], priorities: ['مناقشة معوقات العمل', 'التحول الرقمي', 'متابعة تنفيذ القرارات السابقة'] },
+            { id: 18, date: '2026-12-12', identity: 'مجهول', satisfaction: 'راضٍ', clarity: 'واضحة', relevance: 'إلى حد ما', management: 'جيد جداً', duration: 'أطول من اللازم', roles: 'بدرجة متوسطة', coord: 'لا', importance: 'متوسط الأهمية', cases: 'ربما', agenda: 'لا فرق لدي', obstacles: [], solutions: ['التدريب ورفع الكفاءة', 'توفير التجهيزات والموارد', 'إعادة تنظيم وتوزيع المهام'], priorities: ['تطوير الإجراءات وتبسيطها', 'تقييم أداء الدوائر', 'متابعة تنفيذ القرارات السابقة'] },
+            { id: 19, date: '2026-12-13', identity: 'مجهول', satisfaction: 'مقبول', clarity: 'واضحة إلى حد ما', relevance: 'بشكل محدود', management: 'جيد', duration: 'أطول من اللازم', roles: 'بدرجة ضعيفة', coord: 'غير محدد', importance: 'متوسط الأهمية', cases: 'لا', agenda: 'لا فرق لدي', obstacles: [], solutions: [], priorities: ['التدريب وبناء القدرات'] },
+            { id: 20, date: '2026-12-13', identity: 'مجهول', satisfaction: 'مقبول', clarity: 'واضحة إلى حد ما', relevance: 'بشكل محدود', management: 'مقبول', duration: 'غير كافٍ', roles: 'غير محدد', coord: 'غير محدد', importance: 'غير محدد', cases: 'لا', agenda: 'لا فرق لدي', obstacles: [], solutions: [], priorities: [] }
+        ];
+
+        const slideTitles = [
+            'الشريحة 1 من 6: الغلاف الرسمي',
+            'الشريحة 2 من 6: الملخص التنفيذي ومؤشرات الأداء',
+            'الشريحة 3 من 6: تحليل المعوقات الرئيسية في العمل',
+            'الشريحة 4 من 6: الحلول المقترحة وأولويات الاجتماع القادم',
+            'الشريحة 5 من 6: خلاصة المقترحات النوعية والملاحظات الميدانية',
+            'الشريحة 6 من 6: خارطة طريق التحسين والتوصيات التنفيذية'
+        ];
+
+        let currentSlide = 0;
+        let filteredData = [...surveyData];
+        let charts = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDarkMode();
+            initSlideDots();
+            applyFilters();
+            setupKeyboardNav();
+            lucide.createIcons();
+
+            document.addEventListener('click', (e) => {
+                const menu = document.getElementById('export-menu');
+                if (menu && !menu.parentElement.contains(e.target)) menu.classList.add('hidden');
+            });
+        });
+
+        function initDarkMode() {
+            if (localStorage.getItem('syria_survey_dark') === 'true') {
+                document.documentElement.classList.add('dark');
+            }
+            updateDarkUI();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('syria_survey_dark', isDark ? 'true' : 'false');
+            updateDarkUI();
+            renderAllCharts();
+        }
+
+        function updateDarkUI() {
+            const isDark = document.documentElement.classList.contains('dark');
+            document.getElementById('dark-mode-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            document.getElementById('dark-mode-label').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+            lucide.createIcons();
+        }
+
+        function toggleExportMenu() {
+            document.getElementById('export-menu').classList.toggle('hidden');
+        }
+
+        function exportData(type) {
+            document.getElementById('export-menu').classList.add('hidden');
+            if (type === 'json') {
+                const blob = new Blob([JSON.stringify(filteredData, null, 2)], { type: 'application/json' });
+                downloadBlob(blob, 'survey_data_rif_damascus.json');
+            } else {
+                const headers = ['id', 'date', 'identity', 'satisfaction', 'clarity', 'relevance', 'management', 'duration', 'roles', 'coord', 'importance', 'cases', 'agenda'];
+                const csv = '\ufeff' + [headers.join(','), ...filteredData.map(r => headers.map(h => `"${r[h]}"`).join(','))].join('\n');
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                downloadBlob(blob, 'survey_data_rif_damascus.csv');
+            }
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function switchTab(tab) {
+            const isDash = tab === 'dashboard';
+            document.getElementById('section-dashboard').classList.toggle('hidden', !isDash);
+            document.getElementById('section-slides').classList.toggle('hidden', isDash);
+
+            document.getElementById('tab-btn-dashboard').className = isDash
+                ? 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-wheat-primary text-forest-darkest shadow'
+                : 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-wheat-cream hover:text-white';
+
+            document.getElementById('tab-btn-slides').className = !isDash
+                ? 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition bg-wheat-primary text-forest-darkest shadow'
+                : 'flex-1 lg:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-wheat-cream hover:text-white';
+
+            if (!isDash) renderSlideObstacleChart();
+            lucide.createIcons();
+        }
+
+        function applyFilters() {
+            const sat = document.getElementById('filter-satisfaction').value;
+            const idn = document.getElementById('filter-identity').value;
+            const crd = document.getElementById('filter-coordination').value;
+
+            filteredData = surveyData.filter(d => {
+                return (sat === 'all' || d.satisfaction === sat) &&
+                       (idn === 'all' || d.identity === idn) &&
+                       (crd === 'all' || d.coord === crd);
+            });
+
+            document.getElementById('filtered-count-badge').textContent = `${filteredData.length} / ${surveyData.length} رد`;
+            updateKPIs();
+            renderAllCharts();
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-satisfaction').value = 'all';
+            document.getElementById('filter-identity').value = 'all';
+            document.getElementById('filter-coordination').value = 'all';
+            applyFilters();
+        }
+
+        function pct(num, total) {
+            return total > 0 ? `${Math.round((num / total) * 1000) / 10}%` : '0%';
+        }
+
+        function updateKPIs() {
+            const n = filteredData.length;
+            const anon = filteredData.filter(d => d.identity === 'مجهول').length;
+            const named = filteredData.filter(d => d.identity === 'معرّف').length;
+            document.getElementById('kpi-total').textContent = n;
+            document.getElementById('kpi-total-sub').textContent = `${anon} مجهول (${pct(anon, n)}) • ${named} معرّف (${pct(named, n)})`;
+
+            const satPos = filteredData.filter(d => d.satisfaction === 'راضٍ جداً' || d.satisfaction === 'راضٍ').length;
+            const satVery = filteredData.filter(d => d.satisfaction === 'راضٍ جداً').length;
+            const satGood = filteredData.filter(d => d.satisfaction === 'راضٍ').length;
+            const satAcc = filteredData.filter(d => d.satisfaction === 'مقبول').length;
+            document.getElementById('kpi-satisfaction').textContent = pct(satPos, n);
+            document.getElementById('kpi-satisfaction-sub').textContent = `${satVery} راضٍ جداً • ${satGood} راضٍ • ${satAcc} مقبول`;
+
+            const clrPos = filteredData.filter(d => d.clarity === 'واضحة جداً' || d.clarity === 'واضحة').length;
+            document.getElementById('kpi-clarity').textContent = pct(clrPos, n);
+
+            const mngPos = filteredData.filter(d => d.management === 'ممتاز' || d.management === 'جيد جداً').length;
+            document.getElementById('kpi-management').textContent = pct(mngPos, n);
+
+            const impBase = filteredData.filter(d => d.importance !== 'غير محدد');
+            const impPos = impBase.filter(d => d.importance === 'مهم جداً' || d.importance === 'مهم').length;
+            document.getElementById('kpi-importance').textContent = pct(impPos, impBase.length);
+            document.getElementById('kpi-importance-sub').textContent = `${impPos} من أصل ${impBase.length} مجيباً`;
+
+            const crdBase = filteredData.filter(d => d.coord !== 'غير محدد');
+            const crdPos = crdBase.filter(d => d.coord === 'نعم بشكل كبير' || d.coord === 'نعم إلى حد ما').length;
+            document.getElementById('kpi-coord').textContent = pct(crdPos, crdBase.length);
+            document.getElementById('kpi-coord-sub').textContent = `${crdPos} من أصل ${crdBase.length} مجيباً أكدوا الحاجة للتنسيق`;
+        }
+
+        function countFieldArray(arrField, orderedLabels) {
+            const counts = {};
+            orderedLabels.forEach(l => counts[l] = 0);
+            filteredData.forEach(d => {
+                (d[arrField] || []).forEach(item => {
+                    if (counts[item] !== undefined) counts[item]++;
+                });
+            });
+            return orderedLabels.map(l => counts[l]);
+        }
+
+        function renderAllCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            Chart.defaults.font.family = "'IBM Plex Sans Arabic', 'Cairo', sans-serif";
+            Chart.defaults.color = isDark ? '#edebe0' : '#3d3a3b';
+
+            const gridColor = isDark ? 'rgba(185,167,121,0.12)' : 'rgba(61,58,59,0.08)';
+
+            // 1. الرضا العام
+            const satLabels = ['راضٍ جداً', 'راضٍ', 'مقبول'];
+            const satCounts = satLabels.map(l => filteredData.filter(d => d.satisfaction === l).length);
+            createOrReplaceChart('chartSatisfaction', 'doughnut', {
+                labels: satLabels,
+                datasets: [{ data: satCounts, backgroundColor: ['#054239', '#428177', '#b9a779'], borderColor: isDark ? '#002623' : '#ffffff', borderWidth: 3 }]
+            }, { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, font: { weight: '700' } } } } });
+
+            // 2. أبرز المعوقات
+            const obsLabels = ['الإجراءات الإدارية والروتين', 'نقص الكوادر البشرية', 'نقص المعلومات والبيانات', 'ضغط العمل وتراكم المهام', 'نقص التجهيزات التقنية', 'ضعف التنسيق بين الدوائر', 'أخرى'];
+            const obsCounts = countFieldArray('obstacles', obsLabels);
+            createOrReplaceChart('chartObstacles', 'bar', {
+                labels: obsLabels,
+                datasets: [{ label: 'عدد الاختيارات', data: obsCounts, backgroundColor: ['#6b1f2a', '#4a151e', '#988561', '#b9a779', '#428177', '#054239', '#3d3a3b'], borderRadius: 6 }]
+            }, { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: gridColor } }, y: { grid: { display: false } } }, plugins: { legend: { display: false } } });
+
+            // 3. الإجراءات المقترحة
+            const solLabels = ['التدريب ورفع الكفاءة', 'إعادة تنظيم وتوزيع المهام', 'تطوير الإجراءات الإدارية', 'تعزيز التنسيق والتواصل', 'توفير التجهيزات والموارد', 'دعم المراكز الفرعية'];
+            const solCounts = countFieldArray('solutions', solLabels);
+            createOrReplaceChart('chartSolutions', 'bar', {
+                labels: solLabels,
+                datasets: [{ label: 'عدد الاختيارات', data: solCounts, backgroundColor: '#428177', borderRadius: 6 }]
+            }, { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: gridColor } }, y: { grid: { display: false } } }, plugins: { legend: { display: false } } });
+
+            // 4. موضوعات الأولوية
+            const priLabels = ['مناقشة معوقات العمل', 'تطوير الإجراءات وتبسيطها', 'التحول الرقمي', 'تقييم أداء الدوائر', 'التدريب وبناء القدرات', 'متابعة تنفيذ القرارات السابقة', 'توفر مستودع خاص'];
+            const priCounts = countFieldArray('priorities', priLabels);
+            createOrReplaceChart('chartPriorities', 'bar', {
+                labels: priLabels,
+                datasets: [{ label: 'عدد الاختيارات', data: priCounts, backgroundColor: '#054239', borderRadius: 6 }]
+            }, { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: gridColor } } }, plugins: { legend: { display: false } } });
+
+            // 5. الوقت والارتباط والمهام
+            const durPos = filteredData.filter(d => d.duration === 'مناسب جداً' || d.duration === 'مناسب').length;
+            const relPos = filteredData.filter(d => d.relevance === 'نعم بشكل كبير').length;
+            const rolePos = filteredData.filter(d => d.roles === 'بدرجة كبيرة').length;
+            const totalN = filteredData.length;
+            createOrReplaceChart('chartFactors', 'bar', {
+                labels: ['ملاءمة الوقت المخصص', 'الارتباط بواقع العمل', 'توضيح المهام والمسؤوليات'],
+                datasets: [
+                    { label: 'تقييم إيجابي مرتفع', data: [durPos, relPos, rolePos], backgroundColor: '#428177', borderRadius: 6 },
+                    { label: 'باقي العينة', data: [totalN - durPos, totalN - relPos, totalN - rolePos], backgroundColor: '#b9a779', borderRadius: 6 }
+                ]
+            }, { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: gridColor } } }, plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { weight: '700' } } } } });
+
+            // 6. التفضيلات التنظيمية
+            const agYes = filteredData.filter(d => d.agenda === 'نعم').length;
+            const csYes = filteredData.filter(d => d.cases === 'نعم').length;
+            createOrReplaceChart('chartPreferences', 'bar', {
+                labels: ['إرسال جدول الأعمال مسبقاً', 'عرض تجارب ناجحة'],
+                datasets: [
+                    { label: 'نعم', data: [agYes, csYes], backgroundColor: '#054239', borderRadius: 6 },
+                    { label: 'ربما / لا فرق / لا', data: [totalN - agYes, totalN - csYes], backgroundColor: '#988561', borderRadius: 6 }
+                ]
+            }, { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: gridColor } } }, plugins: { legend: { position: 'top', labels: { usePointStyle: true, font: { weight: '700' } } } } });
+
+            renderSlideObstacleChart();
+        }
+
+        function renderSlideObstacleChart() {
+            const obsLabels = ['الإجراءات الإدارية والروتين', 'نقص الكوادر البشرية', 'نقص المعلومات والبيانات', 'ضغط العمل وتراكم المهام', 'نقص التجهيزات التقنية', 'ضعف التنسيق بين الدوائر', 'أخرى'];
+            const obsCounts = [9, 7, 6, 3, 3, 3, 3];
+            createOrReplaceChart('slideChartObstacles', 'bar', {
+                labels: obsLabels,
+                datasets: [{ label: 'عدد الاختيارات', data: obsCounts, backgroundColor: ['#6b1f2a', '#4a151e', '#988561', '#b9a779', '#428177', '#054239', '#3d3a3b'], borderRadius: 8 }]
+            }, { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { stepSize: 1 } }, y: { grid: { display: false } } }, plugins: { legend: { display: false } } });
+        }
+
+        function createOrReplaceChart(id, type, data, options) {
+            const canvas = document.getElementById(id);
+            if (!canvas) return;
+            if (charts[id]) charts[id].destroy();
+            charts[id] = new Chart(canvas.getContext('2d'), { type, data, options });
+        }
+
+        // إدارة السلايدات
+        function initSlideDots() {
+            const container = document.getElementById('slide-dots-container');
+            container.innerHTML = slideTitles.map((_, i) => `<button onclick="goToSlide(${i})" class="slide-dot w-2.5 h-2.5 rounded-full transition ${i === 0 ? 'bg-forest-deep dark:bg-wheat-primary' : 'bg-charcoal-medium/25'}"></button>`).join('');
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            document.querySelectorAll('.slide-panel').forEach((el, i) => el.classList.toggle('hidden', i !== idx));
+            document.querySelectorAll('.slide-dot').forEach((dot, i) => {
+                dot.className = `slide-dot w-2.5 h-2.5 rounded-full transition ${i === idx ? 'bg-forest-deep dark:bg-wheat-primary' : 'bg-charcoal-medium/25'}`;
+            });
+            document.getElementById('slide-title-indicator').textContent = slideTitles[idx];
+            document.getElementById('slide-progress-bar').style.width = `${((idx + 1) / slideTitles.length) * 100}%`;
+            if (idx === 2) renderSlideObstacleChart();
+        }
+
+        function nextSlide() { goToSlide((currentSlide + 1) % slideTitles.length); }
+        function prevSlide() { goToSlide((currentSlide - 1 + slideTitles.length) % slideTitles.length); }
+
+        function toggleSlidesFullscreen() {
+            const el = document.getElementById('slides-deck');
+            if (!document.fullscreenElement) el.requestFullscreen?.();
+            else document.exitFullscreen?.();
+        }
+
+        function setupKeyboardNav() {
+            document.addEventListener('keydown', (e) => {
+                if (document.getElementById('section-slides').classList.contains('hidden')) return;
+                if (e.key === 'ArrowLeft') nextSlide();
+                if (e.key === 'ArrowRight') prevSlide();
+            });
+        }
+    </script>
+</body>
+</html>
